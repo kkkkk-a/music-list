@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101318"><title>My Media Library</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body>
+<header><a class="brand" href="./">MEDIA<span>LIBRARY</span></a><span id="status">準備中</span></header>
+<div class="shell">
+<aside>
+<h3>LIBRARY</h3>
+<button class="nav active" data-view="all">▦ すべて <small id="all-count"></small></button><button class="nav" data-view="audio">♫ 音楽 <small id="audio-count"></small></button><button class="nav" data-view="video">▣ 動画 <small id="video-count"></small></button><button class="nav" data-view="favorites">♡ お気に入り <small id="favorites-count"></small></button><button class="nav" data-view="history">◷ 最近再生</button>
+<h3 class="section">PLAYLISTS <button id="new-playlist">＋</button></h3><div id="playlists"></div>
+<h3 class="section">FOLDERS</h3><div id="folders"></div>
+</aside>
+<main>
+<div class="heading"><div><div class="eyebrow">YOUR COLLECTION</div><h1 id="title">すべて</h1><span id="count" class="muted"></span></div><input id="search" type="search" placeholder="曲名・フォルダ・タグを検索…"></div>
+<div class="toolbar"><div><select id="type"><option value="all">すべての種類</option><option value="audio">音楽</option><option value="video">動画</option></select> <select id="tag"><option value="">すべてのタグ</option></select> <select id="sort"><option value="name">名前順</option><option value="newest">追加順</option><option value="duration">再生時間順</option><option value="folder">フォルダ順</option></select></div><div><button id="reload" title="ライブラリを再読み込み">↻</button> <button id="grid" class="chosen">▦</button><button id="list">☷</button></div></div>
+<div id="notice" class="muted"></div><section id="items" class="items grid"></section>
+</main></div>
+<footer><div class="now"><img id="cover" src="thumbnails/default.svg"><div><b id="now-title">未選択</b><small id="now-sub">曲を選択してください</small></div></div><div class="transport"><div class="controls"><button id="prev">|◀</button><button id="play" class="play">▶</button><button id="next">▶|</button></div><div class="seek"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div></div><div class="volume">VOL <input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div></footer>
+<audio id="audio" preload="metadata"></audio><video id="video" controls playsinline></video>
+<dialog id="edit"><form method="dialog" id="edit-form"><h2>メディア情報を編集</h2><label>表示タイトル<input id="e-title"></label><label>アーティスト<input id="e-artist"></label><label>タグ（カンマ区切り）<input id="e-tags"></label><label>サムネイルパス<input id="e-thumb"></label><p>編集内容はこのブラウザに保存されます。元ファイルやJSONは変更しません。</p><button value="cancel">キャンセル</button><button id="save-edit" value="default">保存</button></form></dialog>
+<dialog id="new-list"><form method="dialog" id="playlist-form"><h2>プレイリスト作成</h2><input id="playlist-name" placeholder="プレイリスト名" required><button value="cancel">キャンセル</button><button id="create-playlist" value="default">作成</button></form></dialog>
+</body></html>
